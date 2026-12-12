@@ -620,6 +620,7 @@ const cap=n=>{try{return window.claude?.use?window.claude.use(n).catch(()=>null)
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3800)}
 async function reorg(sid){const s=S.sessions[sid];const btn=$('#reorg'),msg=$('#reorg-msg');
  if(!s.raw.trim())return msg.textContent='Scrivi prima qualche appunto.';
+ if(!window.claude?.use)return msg.textContent='Qui nella web app il riordino non è disponibile: gli appunti sono salvati. Esporta il backup, importalo nel taccuino su Claude e riordina da lì.';
  if(!navigator.onLine)return msg.textContent='Sei offline: gli appunti sono salvati. Riordina quando torni online.';
  btn.disabled=true;msg.textContent='Claude sta riordinando la sessione…';
  const sm=await Promise.race([cap('sample'),sleep(15000).then(()=>null)]);
